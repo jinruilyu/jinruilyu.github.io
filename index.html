@@ -409,13 +409,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #1b2433;outline-offset:3p
 <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 88px; letter-spacing: -0.021em; line-height: 1; letter-spacing: -0.03em; color: #1b2433">Say hi</h1>
 <h2 style="margin: 20px 0 44px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1.3; color: #4a5568; max-width: 64ch">I love a good conversation about memory, aging and the brain. If something brought you here, don't be a stranger.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<form onSubmit="{ noSubmit }" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 10px; background: #e3e9f0">
-<div><label for="c-name" style="display: block; margin: 0 0 6px; font-size: 15.5px; font-weight: 600; color: #1b2433">Name</label><input id="c-name" type="text" autocomplete="name"  placeholder="Your name" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 10px; border: 2px solid #e3e9f0; background: #ffffff; font: 16px Inter, sans-serif; color: #1b2433"></div>
-<div><label for="c-email" style="display: block; margin: 0 0 6px; font-size: 15.5px; font-weight: 600; color: #1b2433">Email</label><input id="c-email" type="email" autocomplete="email"  placeholder="you@university.edu" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 10px; border: 2px solid #e3e9f0; background: #ffffff; font: 16px Inter, sans-serif; color: #1b2433"></div>
-<div><label for="c-msg" style="display: block; margin: 0 0 6px; font-size: 15.5px; font-weight: 600; color: #1b2433">Message</label><textarea id="c-msg" rows="6"  placeholder="A question about my work, a seminar invitation, a collaboration idea…" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 10px; border: 2px solid #e3e9f0; background: #ffffff; font: 16px Inter, sans-serif; color: #1b2433; resize: vertical; min-height: 160px"></textarea></div>
+<div id="sentMsg" hidden style="flex: 999 1 480px; min-width: 0; padding: 28px 32px; border-radius: 10px; background: #13294b; color: #ffffff"><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600">Thank you — your message has been sent.</p><p style="margin: 8px 0 0; color: #c9d6e8">I read everything and usually reply within a few days.</p></div>
+<form id="cform" action="https://formsubmit.co/jinruil2@illinois.edu" method="POST" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 10px; background: #e3e9f0">
+<div><label for="c-name" style="display: block; margin: 0 0 6px; font-size: 15.5px; font-weight: 600; color: #1b2433">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required  placeholder="Your name" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 10px; border: 2px solid #e3e9f0; background: #ffffff; font: 16px Inter, sans-serif; color: #1b2433"></div>
+<div><label for="c-email" style="display: block; margin: 0 0 6px; font-size: 15.5px; font-weight: 600; color: #1b2433">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required  placeholder="you@university.edu" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 10px; border: 2px solid #e3e9f0; background: #ffffff; font: 16px Inter, sans-serif; color: #1b2433"></div>
+<div><label for="c-msg" style="display: block; margin: 0 0 6px; font-size: 15.5px; font-weight: 600; color: #1b2433">Message</label><textarea id="c-msg" name="message" rows="6" required  placeholder="A question about my work, a seminar invitation, a collaboration idea…" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 10px; border: 2px solid #e3e9f0; background: #ffffff; font: 16px Inter, sans-serif; color: #1b2433; resize: vertical; min-height: 160px"></textarea></div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px">
-<a href="mailto:jinruil2@illinois.edu" id="sendBtn" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 8px; background: #13294b; color: #ffffff; font-weight: 600; text-decoration: none">Submit</a>
-<span style="font-size: 14px; color: #4a5568">Opens your email app with your message ready to send.</span>
+<input type="hidden" name="_subject" value="New message from jinruilyu.github.io">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://jinruilyu.github.io/#sent">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+<button type="submit" id="sendBtn" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 8px; border: 0; background: #13294b; color: #ffffff; font: 600 16px Inter, sans-serif; cursor: pointer">Send message</button>
+<span style="font-size: 14px; color: #4a5568">Your message goes straight to my inbox.</span>
 </div>
 </form>
 <div style="flex: 1 1 260px; min-width: 0">
@@ -545,21 +551,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #1b2433;outline-offset:3p
     if (auto && home && !home.hidden) setStep(step + 1, false);
   }, 4500);
 
-  // --- contact form -> mailto ---
-  var f = document.getElementById('cform');
-  if (f) {
-    f.addEventListener('submit', function (e) { e.preventDefault(); });
-    var btn = document.getElementById('sendBtn');
-    function sync() {
-      var n = (document.getElementById('c-name') || {}).value || '';
-      var m = (document.getElementById('c-email') || {}).value || '';
-      var msg = (document.getElementById('c-msg') || {}).value || '';
-      var sig = (n || m) ? '\n\n' + n + (m ? ' (' + m + ')' : '') : '';
-      btn.href = 'mailto:jinruil2@illinois.edu?subject=' + encodeURIComponent('Hello from ' + (n || 'your website')) +
-                 '&body=' + encodeURIComponent(msg + sig);
-    }
-    f.addEventListener('input', sync);
-    sync();
+  // --- contact form confirmation ---
+  if (location.hash === '#sent') {
+    var sent = document.getElementById('sentMsg'), frm = document.getElementById('cform');
+    if (sent && frm) { sent.hidden = false; frm.hidden = true; }
+    location.hash = 'contact';
   }
 
   show(location.hash.slice(1) || 'home');
